@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Tiny Forest Garden</title>
+    <style>
+        body {
+            margin: 0;
+            background: #1a1a1a;
+            color: white;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            user-select: none;
+        }
+        canvas {
+            display: block;
+            background: #87CEEB;
+            touch-action: manipulation;
+        }
+        #ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .top-panel {
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: auto;
+        }
+        .forest-stats { text-align: left; }
+        .tree-stats { text-align: right; }
+        .stat-val { font-weight: bold; font-size: 1.2em; color: #afeeae; }
+
+        #forest-view {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0 20px;
+            overflow-x: auto;
+            pointer-events: auto;
+        }
+        .mini-tree { font-size: 1.5em; opacity: 0.8; }
+
+        .controls {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 0;
+            text-align: center;
+            pointer-events: auto;
+            z-index: 10;
+        }
+        button {
+            padding: 12px 24px;
+            margin: 0 8px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        button:hover { background: #fff; transform: translateY(-2px); }
+        button:active { transform: translateY(1px); box-shadow: 0 2px 3px rgba(0,0,0,0.2); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        #growth-bar-container {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 10px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        #growth-bar-fill {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui">
+        <div class="top-panel">
+            <div class="forest-stats">
+                <div>森のランク: <span id="forestLevel" class="stat-val">0</span></div>
+                <div>合計の木: <span id="totalTrees" class="stat-val">0</span></div>
+            </div>
+            <div class="tree-stats">
+                <div>現在の木: <span id="treeTypeName" class="stat-val">...</span></div>
+                <div>状態: <span id="treeStatus" class="stat-val">良好</span></div>
+            </div>
+        </div>
+
+        <div id="forest-view"></div>
+
+        <div id="growth-bar-container">
+            <div id="growth-bar-fill"></div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-water">💧 水をあげる</button>
+            <button id="btn-pet">✋ 撫でる</button>
+            <div style="margin-top: 10px; font-size: 0.9em; opacity: 0.9;">
+                雑草は地面をタップしてむしってください
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
